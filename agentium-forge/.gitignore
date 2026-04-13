@@ -1,0 +1,15 @@
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment and DBs
+.env
+*.db
+.staged/
+
+*.pyc
+*.pyo
+.env
+.staged/
+*.db

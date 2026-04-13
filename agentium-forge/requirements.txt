@@ -1,0 +1,6 @@
+langgraph
+langgraph-checkpoint-sqlite
+langchain-openai
+langchain-anthropic
+python-dotenv
+pydantic

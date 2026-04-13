@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  forge:
+    build: .
+    # Enable interactive terminal for Human-in-the-Loop
+    stdin_open: true
+    tty: true
+    # Security: Prevent privilege escalation
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      # Zone A: Forge internal system
+      - .:/workspace/forge:rw
+      # Zone B: Target product development space
+      - ../agentium:/workspace/target:rw
+    env_file:
+      - .env
+    working_dir: /workspace/forge
+    environment:
+      - TARGET_PATH=/workspace/target
+      # Ensure real-time logging output
+      - PYTHONUNBUFFERED=1
